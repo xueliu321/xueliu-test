@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.alipay.sofa.demo</groupId>
+    <artifactId>spring-cloud-demo</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>spring-cloud-demo-server</module>
+        <module>spring-cloud-demo-client</module>
+        <module>demo-service-api</module>
+        <module>spring-cloud-demo-client2</module>
+    </modules>
+
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring.cloud.sofa.version>2021.0.0-RC9-SNAPSHOT</spring.cloud.sofa.version>
+
+<!--        <spring.cloud.version>2023.0.1</spring.cloud.version>-->
+<!--        <spring-boot.version>3.2.4</spring-boot.version>-->
+<!--        <spring.cloud.alibaba.version>2023.0.0.0-RC1</spring.cloud.alibaba.version>-->
+
+        <spring.cloud.version>2021.0.4</spring.cloud.version>
+        <spring-boot.version>2.7.18</spring-boot.version>
+        <spring.cloud.alibaba.version>2021.0.4.0</spring.cloud.alibaba.version>
+
+<!--        <spring.cloud.version>2020.0.1</spring.cloud.version>-->
+<!--        <spring-boot.version>2.4.3</spring-boot.version>-->
+<!--        <spring.cloud.alibaba.version>2021.1</spring.cloud.alibaba.version>-->
+
+<!--        <spring.cloud.version>Greenwich.SR6</spring.cloud.version>-->
+<!--        <spring-boot.version>2.1.13.RELEASE</spring-boot.version>-->
+<!--        <spring.cloud.alibaba.version>2.1.4.RELEASE</spring.cloud.alibaba.version>-->
+
+<!--        <spring.cloud.version>Hoxton.SR12</spring.cloud.version>-->
+<!--        <spring-boot.version>2.3.12.RELEASE</spring-boot.version>-->
+<!--        <spring.cloud.alibaba.version>2.2.7.RELEASE</spring.cloud.alibaba.version>-->
+
+    </properties>
+
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring.cloud.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring.cloud.alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alipay.cloud</groupId>
+                <artifactId>spring-cloud-sofa-dependencies</artifactId>
+                <version>${spring.cloud.sofa.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+
+
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-web</artifactId>-->
+<!--&lt;!&ndash;            <exclusions>&ndash;&gt;-->
+<!--&lt;!&ndash;                <exclusion>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <groupId>org.springframework.boot</groupId>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <artifactId>spring-boot-starter-tomcat</artifactId>&ndash;&gt;-->
+<!--&lt;!&ndash;                </exclusion>&ndash;&gt;-->
+<!--&lt;!&ndash;            </exclusions>&ndash;&gt;-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+<!--            <exclusions>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.springframework.boot</groupId>-->
+<!--                    <artifactId>spring-boot-starter-logging</artifactId>-->
+<!--                </exclusion>-->
+<!--            </exclusions>-->
+        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-log4j2</artifactId>-->
+<!--        </dependency>-->
+
+
+
+        <!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-webflux</artifactId>-->
+<!--        </dependency>-->
+
+<!--        <dependency>-->
+<!--            <groupId>io.projectreactor</groupId>-->
+<!--            <artifactId>reactor-tools</artifactId>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-security</artifactId>-->
+<!--        </dependency>-->
+
+
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.cloud</groupId>-->
+<!--            <artifactId>spring-cloud-starter-gateway</artifactId>-->
+<!--        </dependency>-->
+
+<!--        <dependency>-->
+<!--            <groupId>com.alipay.cloud</groupId>-->
+<!--            <artifactId>spring-cloud-starter-sofa-drm</artifactId>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.alipay.cloud</groupId>-->
+<!--            <artifactId>spring-cloud-starter-sofa-scheduler</artifactId>-->
+<!--        </dependency>-->
+        <dependency>
+            <groupId>com.alipay.cloud</groupId>
+            <artifactId>spring-cloud-starter-sofa-sentinel</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
+        </dependency>
+
+        <!-- 如果使用nacos做数据源 -->
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-datasource-nacos</artifactId>
+        </dependency>
+
+        <!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-actuator</artifactId>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>io.micrometer</groupId>-->
+<!--            <artifactId>micrometer-registry-prometheus</artifactId>-->
+<!--        </dependency>-->
+
+<!--        <dependency>-->
+<!--            <groupId>com.alipay.cloud</groupId>-->
+<!--            <artifactId>spring-cloud-starter-sofa-guardian</artifactId>-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>com.alipay.cloud</groupId>
+            <artifactId>sofa-service-governance-core</artifactId>
+        </dependency>
+
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-web</artifactId>-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>com.alipay.cloud</groupId>
+            <artifactId>sofa-service-governance-datasource-nacos</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alipay.cloud</groupId>
+            <artifactId>spring-cloud-starter-sofa-health</artifactId>
+        </dependency>
+
+<!--                <dependency>-->
+<!--                    <groupId>com.alipay.cloud</groupId>-->
+<!--                    <artifactId>spring-cloud-starter-sofa-router</artifactId>-->
+<!--        &lt;!&ndash;            <exclusions>&ndash;&gt;-->
+<!--        &lt;!&ndash;                <exclusion>&ndash;&gt;-->
+<!--        &lt;!&ndash;                    <groupId>com.alipay.cloud</groupId>&ndash;&gt;-->
+<!--        &lt;!&ndash;                    <artifactId>sofa-service-governance-datasource-drm</artifactId>&ndash;&gt;-->
+<!--        &lt;!&ndash;                </exclusion>&ndash;&gt;-->
+<!--        &lt;!&ndash;            </exclusions>&ndash;&gt;-->
+<!--                </dependency>-->
+
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-datasource-nacos</artifactId>
+        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>javax.servlet</groupId>-->
+<!--            <artifactId>javax.servlet-api</artifactId>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

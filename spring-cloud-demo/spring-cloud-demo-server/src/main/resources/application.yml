@@ -1,0 +1,97 @@
+server:
+  port: 8087
+#  error:
+#    include-exception: true
+#    include-message: always
+
+logging:
+  level:
+    com:
+      alipay:
+        cloud:
+          servicegovern: debug
+  path: ./log2
+
+
+spring:
+  application:
+    name: demo-server
+  profiles:
+    active: nacos
+  config:
+    import: "optional:nacos:${spring.application.name}.properties"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+---
+
+registry:
+  address: localhost:8848 # 47.97.35.211:30884
+  tenant: "xueliu"
+  username: nacos
+  password: nacos
+
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${registry.address}
+        namespace: ${registry.tenant}
+        username: ${registry.username}
+        password: ${registry.password}
+        metadata:
+          application: ${spring.application.name}
+      config:
+        server-addr: ${registry.address}
+        username: ${registry.username}
+        password: ${registry.password}
+        namespace: ${registry.tenant}
+    sofa:
+      metrics:
+        monitor:
+          enable: true
+#    sentinel:
+#      datasource:
+#        flow:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: ${namespace}-${spring.application.name}
+#            groupId: FLOW_RULES
+#            rule-type: flow
+#            data-type: json
+#            namespace: sofa-project
+#        degrade:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: DEGRADE_RULES
+#            rule-type: degrade
+#            namespace: sofa-project
+#        system:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: SYSTEM_FLOW_RULES
+#            rule-type: system
+#            namespace: sofa-project
+#        param-flow:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: PARAM_FLOW_RULES
+#            rule-type: param-flow
+#            namespace: sofa-project
+#      transport:
+#        dashboard: localhost:8080

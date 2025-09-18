@@ -1,0 +1,107 @@
+server:
+  port: 8086
+
+logging:
+  file:
+    path: ./logs
+
+spring:
+  application:
+    name: demo-client2
+  profiles:
+    active: nacos
+  config:
+    import: "optional:nacos:${spring.application.name}.properties"
+
+
+provider:
+  application:
+    name: demo-server
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health,readiness
+---
+
+registry:
+  address: localhost:8848
+  tenant: "xueliu"
+  username: nacos
+  password: nacos
+
+spring:
+  cloud:
+#    sofa:
+#      service:
+#        ds:
+#          nacos:
+#            serverAddr: ${registry.address}
+#            namespace: ${registry.tenant}
+#            username: ${registry.username}
+#            password: ${registry.password}
+    nacos:
+      discovery:
+        server-addr: ${registry.address}
+        namespace: ${registry.tenant}
+        username: ${registry.username}
+        password: ${registry.password}
+        metadata:
+          application: ${spring.application.name}
+      config:
+        server-addr: ${registry.address}
+        username: ${registry.username}
+        password: ${registry.password}
+        namespace: ${registry.tenant}
+#    sentinel:
+#      datasource:
+#        flow:
+#          nacos:
+#            server-addr: ${registry.address} #nacos地址
+#            username: ${registry.username} #nacos账号密码
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: FLOW_RULES
+#            # 规则类型，取值见：
+#            # org.springframework.cloud.alibaba.sentinel.datasource.RuleType
+#            rule-type: flow
+#            data-type: json
+#            namespace: sofa-project
+##        authority:
+##          nacos:
+##            server-addr: ${registry.address}
+##            username: ${registry.username}
+##            password: ${registry.password}
+##            dataId: xueliu-${spring.application.name}
+##            groupId: AUTH_RULES
+##            rule-type: authority
+##            data-type: json
+##            namespace: sofa-project
+#        degrade:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: DEGRADE_RULES
+#            rule-type: degrade
+#            namespace: sofa-project
+#        system:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: SYSTEM_FLOW_RULES
+#            rule-type: system
+#            namespace: sofa-project
+#        param-flow:
+#          nacos:
+#            server-addr: ${registry.address}
+#            username: ${registry.username}
+#            password: ${registry.password}
+#            dataId: xueliu-${spring.application.name}
+#            groupId: PARAM_FLOW_RULES
+#            rule-type: param-flow
+#            namespace: sofa-project
